@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>きゅるりんってしてみて</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:sans-serif;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#fffafc;
+      color:#222;
+      overflow-x:hidden;
+    }
+
+    header{
+      min-height:100vh;
+
+      background:
+      linear-gradient(
+      rgba(0,0,0,0.45),
+      rgba(0,0,0,0.75)
+      ),
+      url("cat-main.jpg");
+
+      background-size:cover;
+      background-position:center;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+
+      padding:50px 20px;
+    }
+
+    .hero{
+      max-width:900px;
+      color:white;
+
+      animation:fade 1.5s ease;
+    }
+
+    .hero img{
+      width:260px;
+
+      border-radius:30px;
+
+      margin-bottom:35px;
+
+      box-shadow:
+      0 15px 40px rgba(0,0,0,0.45);
+
+      transition:0.4s;
+    }
+
+    .hero img:hover{
+      transform:
+      scale(1.05)
+      rotate(-2deg);
+    }
+
+    .hero h1{
+      font-size:72px;
+
+      letter-spacing:6px;
+
+      margin-bottom:25px;
+
+      text-shadow:
+      0 5px 15px rgba(0,0,0,0.5);
+    }
+
+    .hero p{
+      font-size:22px;
+      opacity:0.95;
+      line-height:1.9;
+    }
+
+    section{
+      padding:90px 10%;
+    }
+
+    .title{
+      font-size:55px;
+
+      margin-bottom:70px;
+
+      text-align:center;
+
+      color:#ff5ca8;
+
+      letter-spacing:3px;
+    }
+
+    .cards{
+      display:grid;
+
+      grid-template-columns:
+      repeat(4,1fr);
+
+      gap:35px;
+    }
+
+    .card{
+      background:white;
+
+      border-radius:28px;
+
+      overflow:hidden;
+
+      transition:0.4s;
+
+      box-shadow:
+      0 10px 30px rgba(0,0,0,0.08);
+
+      position:relative;
+    }
+
+    .card::before{
+      content:"";
+
+      position:absolute;
+      inset:0;
+
+      background:
+      linear-gradient(
+      rgba(255,255,255,0),
+      rgba(255,92,168,0.05)
+      );
+
+      pointer-events:none;
+    }
+
+    .card:hover{
+      transform:
+      translateY(-12px);
+
+      box-shadow:
+      0 20px 45px rgba(255,92,168,0.25);
+    }
+
+    .card img{
+      width:100%;
+      height:340px;
+
+      object-fit:cover;
+      object-position:center top;
+
+      background:
+      linear-gradient(
+      #fff,
+      #fff7fb
+      );
+
+      padding:15px;
+
+      transition:0.5s;
+    }
+
+    .card:hover img{
+      transform:scale(1.03);
+    }
+
+    .card-content{
+      padding:25px;
+    }
+
+    .card-content h2{
+      font-size:26px;
+      color:#ff5ca8;
+
+      margin-bottom:15px;
+    }
+
+    .card-content p{
+      font-size:15px;
+      line-height:1.9;
+
+      opacity:0.8;
+    }
+
+    .video-section{
+      background:#fff0f6;
+      text-align:center;
+    }
+
+    .video-section iframe{
+      width:85%;
+      max-width:1000px;
+      height:520px;
+
+      border:none;
+
+      border-radius:25px;
+
+      margin-top:20px;
+
+      box-shadow:
+      0 15px 40px rgba(0,0,0,0.2);
+    }
+
+    .gallery{
+      display:grid;
+
+      grid-template-columns:
+      repeat(auto-fit,minmax(220px,1fr));
+
+      gap:25px;
+    }
+
+    .gallery a{
+      display:block;
+
+      transition:0.4s;
+    }
+
+    .gallery a:hover{
+      transform:
+      translateY(-8px)
+      scale(1.04);
+    }
+
+    .gallery img{
+      width:100%;
+      height:180px;
+
+      object-fit:cover;
+
+      border-radius:22px;
+
+      box-shadow:
+      0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    footer{
+      padding:50px;
+
+      text-align:center;
+
+      background:#111;
+
+      color:white;
+
+      font-size:14px;
+
+      letter-spacing:2px;
+    }
+
+    @keyframes fade{
+
+      from{
+        opacity:0;
+        transform:translateY(30px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+
+    }
+
+    @media(max-width:1100px){
+
+      .cards{
+        grid-template-columns:
+        repeat(2,1fr);
+      }
+
+    }
+
+    @media(max-width:768px){
+
+      header{
+        min-height:auto;
+        padding:100px 20px;
+      }
+
+      .hero h1{
+        font-size:48px;
+        letter-spacing:2px;
+      }
+
+      .hero p{
+        font-size:17px;
+      }
+
+      .hero img{
+        width:180px;
+      }
+
+      .title{
+        font-size:38px;
+      }
+
+      .video-section iframe{
+        width:100%;
+        height:240px;
+      }
+
+      .cards{
+        grid-template-columns:
+        repeat(1,1fr);
+      }
+
+      .card img{
+        height:300px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <header>
+
+    <div class="hero">
+
+      <img src="kyurusite.jpg" alt="きゅるりんってしてみて">
+
+      <h1>きゅるりんってしてみて</h1>
+
+      <p>
+        「きゅるりんってしてみて」（通称：きゅるして）は、
+        女の子の「カワイイ・リアリズム」を追求する
+        島村嬉唄、環やね、チバゆな、逃げ水あむの4人からなるアイドルグループ。<br>
+      </p>
+
+    </div>
+
+  </header>
+
+  <section>
+
+    <h1 class="title">MEMBER</h1>
+
+    <div class="cards">
+
+      <div class="card">
+
+        <a href="https://ja.wikipedia.org/wiki/%E9%80%83%E3%81%92%E6%B0%B4%E3%81%82%E3%82%80" target="_blank">
+          <img src="amu.jpg" alt="逃げ水あむ">
+        </a>
+
+        <div class="card-content">
+          <h2>逃げ水あむ</h2>
+        </div>
+
+      </div>
+
+      <div class="card">
+
+        <a href="https://ja.wikipedia.org/wiki/%E5%B3%B6%E6%9D%91%E5%AC%89%E5%94%84" target="_blank">
+          <img src="uta.jpg" alt="島村嬉唄">
+        </a>
+
+        <div class="card-content">
+          <h2>島村嬉唄</h2>
+        </div>
+
+      </div>
+
+      <div class="card">
+
+        <a href="https://ja.wikipedia.org/wiki/%E3%83%81%E3%83%90%E3%82%86%E3%81%AA" target="_blank">
+          <img src="yuna.jp.jpg" alt="チバゆな">
+        </a>
+
+        <div class="card-content">
+          <h2>チバゆな</h2>
+        </div>
+
+      </div>
+
+      <div class="card">
+
+        <a href="https://ja.wikipedia.org/wiki/%E7%92%B0%E3%82%84%E3%81%AD" target="_blank">
+          <img src="yane.jpg" alt="環やね">
+        </a>
+
+        <div class="card-content">
+          <h2>環やね</h2>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="video-section">
+
+    <h1 class="title">MUSIC VIDEO</h1>
+
+    <iframe
+      src="https://www.youtube.com/embed/sMX2Kqq4h6s"
+      title="YouTube video player"
+      allowfullscreen>
+    </iframe>
+
+  </section>
+
+  <section>
+
+    <h1 class="title">SNS</h1>
+
+    <div class="gallery">
+
+      <a href="https://x.com/KYURUSHITE" target="_blank">
+        <img src="x.jpg" alt="X">
+      </a>
+
+      <a href="https://www.instagram.com/kyurushite/" target="_blank">
+        <img src="insta.jpg" alt="Instagram">
+      </a>
+
+      <a href="https://www.tiktok.com/@kyurushite" target="_blank">
+        <img src="tiktok.jpg" alt="TikTok">
+      </a>
+
+      <a href="https://www.youtube.com/channel/UC38ULbpGgiA7t6i-lbLu9VQ" target="_blank">
+        <img src="youtube.jpg" alt="YouTube">
+      </a>
+
+    </div>
+
+  </section>
+
+  <footer>
+
+    <p>©きゅるりんってしてみて</p>
+
+  </footer>
+
+</body>
+</html>
